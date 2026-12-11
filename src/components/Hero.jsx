@@ -195,6 +195,32 @@ export default function Hero({ framesOk }) {
           <span className="block h-8 w-px bg-latte/40" />
         </div>
 
+        {/* Scrub HUD at 75% size (25% smaller than the first version, local
+            preview pending user approval before push). Shows the current
+            frame in the sequence and overall pour progress. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-6 bottom-24 origin-bottom scale-75 md:inset-x-16"
+        >
+          <div className="flex items-end justify-between gap-4 font-sans text-[10px] font-semibold uppercase tracking-[0.3em] text-latte/80">
+            <span>
+              Frame{' '}
+              <span className="tabular-nums text-oat">
+                {String(Math.round(progress * (FRAME_COUNT - 1)) + 1).padStart(3, '0')}
+              </span>{' '}
+              / {FRAME_COUNT}
+            </span>
+            <span className="hidden sm:block">3D sequence — keep scrolling</span>
+            <span className="tabular-nums">{Math.round(progress * 100)}%</span>
+          </div>
+          <div className="mt-3 h-px bg-latte/25">
+            <div
+              className="h-full bg-caramel"
+              style={{ width: `${progress * 100}%` }}
+            />
+          </div>
+        </div>
+
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-forest" />
       </div>
     </section>
