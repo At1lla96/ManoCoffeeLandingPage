@@ -18,15 +18,7 @@ export default function Hero({ framesOk }) {
   const rafRef = useRef(0)
   const lastFrameRef = useRef(-1)
   const drawnRef = useRef(false)
-  // Pointer position (-1..1) and its lerped value, for depth parallax.
-  const pointerTargetRef = useRef({ x: 0, y: 0 })
-  const pointerRef = useRef({ x: 0, y: 0 })
   const [progress, setProgress] = useState(0)
-  const [reducedMotion] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
   const [firstDrawn, setFirstDrawn] = useState(false)
   const [firstFailed, setFirstFailed] = useState(false)
 
@@ -63,19 +55,6 @@ export default function Hero({ framesOk }) {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
 
-    // Depth parallax: the pointer shifts the frame slightly, as if looking
-    // around the glass. Fine pointers only; lerped inside the loop.
-    const finePointer = window.matchMedia('(pointer: fine)').matches
-    const onPointer = (e) => {
-      pointerTargetRef.current = {
-        x: (e.clientX / window.innerWidth) * 2 - 1,
-        y: (e.clientY / window.innerHeight) * 2 - 1,
-      }
-    }
-    if (finePointer && !reduced) {
-      window.addEventListener('pointermove', onPointer, { passive: true })
-    }
-
     const loop = () => {
       const ease = reduced ? 1 : 0.12
       currentRef.current += (targetRef.current - currentRef.current) * ease
@@ -101,17 +80,6 @@ export default function Hero({ framesOk }) {
           const h = ih * scale
           ctx.clearRect(0, 0, canvas.width, canvas.height)
           ctx.drawImage(im, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h)
-          // Cinematic depth: a slow zoom-through tied to scrub progress plus
-          // lerped pointer parallax. Base scale 1.06 keeps the stretched
-          // canvas edge-free at every offset. Skipped for reduced motion.
-          if (!reduced) {
-            const pt = pointerTargetRef.current
-            const pp = pointerRef.current
-            pp.x += (pt.x - pp.x) * 0.06
-            pp.y += (pt.y - pp.y) * 0.06
-            const zoom = 1.06 + p * 0.08
-            canvas.style.transform = `scale(${zoom}) translate3d(${(-pp.x * 12).toFixed(2)}px, ${(-pp.y * 9 - p * 14).toFixed(2)}px, 0)`
-          }
           if (!drawnRef.current) {
             drawnRef.current = true
             setFirstDrawn(true)
@@ -126,7 +94,6 @@ export default function Hero({ framesOk }) {
     return () => {
       cancelAnimationFrame(rafRef.current)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('pointermove', onPointer)
     }
   }, [framesOk])
 
@@ -148,9 +115,6 @@ export default function Hero({ framesOk }) {
             aria-hidden="true"
             onError={() => setFirstFailed(true)}
             className="absolute inset-0 h-full w-full object-cover"
-            style={{
-              transform: `scale(${reducedMotion ? 1.06 : 1.06 + progress * 0.08})`,
-            }}
           />
         )}
 
@@ -159,9 +123,7 @@ export default function Hero({ framesOk }) {
             src={FALLBACK}
             alt="Mano Coffee"
             className="absolute inset-0 h-full w-full object-cover"
-            style={{
-              transform: `scale(${reducedMotion ? 1.06 : 1.06 + progress * 0.08})`,
-            }}
+            style={{ transform: `scale(${1 + progress * 0.12})` }}
           />
         )}
 
@@ -231,31 +193,6 @@ export default function Hero({ framesOk }) {
             Scroll
           </span>
           <span className="block h-8 w-px bg-latte/40" />
-        </div>
-
-        {/* Scrub HUD: makes the frame-by-frame transition visible — current
-            frame in the sequence and overall progress through the pour. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-6 bottom-24 md:inset-x-16"
-        >
-          <div className="flex items-end justify-between gap-4 font-sans text-[10px] font-semibold uppercase tracking-[0.3em] text-latte/80">
-            <span>
-              Frame{' '}
-              <span className="tabular-nums text-oat">
-                {String(Math.round(progress * (FRAME_COUNT - 1)) + 1).padStart(3, '0')}
-              </span>{' '}
-              / {FRAME_COUNT}
-            </span>
-            <span className="hidden sm:block">3D sequence — keep scrolling</span>
-            <span className="tabular-nums">{Math.round(progress * 100)}%</span>
-          </div>
-          <div className="mt-3 h-px bg-latte/25">
-            <div
-              className="h-full bg-caramel"
-              style={{ width: `${progress * 100}%` }}
-            />
-          </div>
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-forest" />

@@ -10,18 +10,36 @@ no accounts, no payments.
 **Live address:** `https://<your-username>.github.io/<repository>/` once Pages
 is enabled (see [Deployment](#deployment-github-pages)).
 
+## See the pour in 3D
+
+The hero is a 201-frame sequence scrubbed by scroll — not a video. Every
+scroll position maps to one exact frame, so the pour — the splash, the ice
+mid-air, the crema — moves through space as you scroll, forward and
+backwards:
+
+| Frame 001 — the pour begins. |
+|:--:|
+| ![Hero at the first frame](docs/screenshots/hero-start.jpg) |
+
+| Mid-sequence — the splash suspended in mid-air. |
+|:--:|
+| ![Hero mid-pour splash](docs/screenshots/hero-splash.jpg) |
+
+| Final frame — the pour lands. |
+|:--:|
+| ![Hero at the final frame](docs/screenshots/hero-final.jpg) |
+
+| Mobile portrait crop — the same pour, reframed for a tall screen. |
+|:--:|
+| ![Mobile hero](docs/screenshots/mobile.jpg) |
+
 ## Features
 
 - **Scroll-scrubbed hero** — 201 AVIF frames scrubbed by scroll with lerp
   smoothing on canvas. The first frame is preloaded from `<head>` and paints
   instantly as a poster; the remaining frames load and decode in the
   background (`fetch` + `createImageBitmap`) and stay resident, so scrubbing
-  is frame-exact in both directions. A slow zoom-through tied to scroll
-  progress plus pointer parallax gives the pour dimensional depth, and a HUD
-  shows the current frame (`001 / 201`) and overall progress. The **“A pour
-  in three dimensions”** section right below the hero shows three real frames
-  from the sequence (start / splash / serve) so the transition is visible
-  before visitors scrub it themselves.
+  is frame-exact in both directions.
 - **Device-matched frame sets** — desktop 1600w, phone portrait (center-cropped
   540×810, ~2× the effective on-screen resolution of a cover-cropped landscape
   frame) and phone landscape 720w, with the older WebP sets as fallback.
