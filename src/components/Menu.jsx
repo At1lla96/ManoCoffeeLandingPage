@@ -31,7 +31,7 @@ export default function Menu() {
             <span className="text-xs font-semibold uppercase tracking-[0.35em] text-caramel-ink">
               Signature Menu
             </span>
-            <h2 className="mt-4 max-w-xl font-display text-5xl leading-[1.05] tracking-tight md:text-6xl">
+            <h2 className="mt-4 max-w-xl font-display text-5xl leading-[1.05] tracking-tight">
               Crafted to order, always.
             </h2>
           </div>

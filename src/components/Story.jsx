@@ -11,12 +11,12 @@ export default function Story() {
         <span className="text-xs font-semibold uppercase tracking-[0.35em] text-caramel-lite">
           Our story
         </span>
-        <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight md:text-6xl">
+        <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
           One borrowed roaster, a market stall, and a stubborn idea.
         </h2>
 
         <div className="mt-14 grid gap-12 md:grid-cols-[1.05fr_0.95fr] md:gap-20">
-          <div className="space-y-6 font-sans text-base leading-relaxed text-latte md:text-lg">
+          <div className="space-y-6 font-sans text-base leading-relaxed text-latte">
             <p>
               In 2019 two friends dragged a borrowed 1 kg roaster into a garage
               on the edge of Timișoara and roasted their first twelve kilos of
@@ -65,7 +65,7 @@ export default function Story() {
               <dt className="font-sans text-[11px] font-semibold uppercase tracking-[0.3em] text-latte/70">
                 {label}
               </dt>
-              <dd className="mt-2 font-display text-4xl leading-none text-oat tabular-nums md:text-5xl">
+              <dd className="mt-2 font-display text-4xl leading-none text-oat tabular-nums">
                 {value}
               </dd>
             </div>

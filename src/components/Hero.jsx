@@ -140,7 +140,7 @@ export default function Hero({ framesOk }) {
                   pointerEvents: o > 0.5 ? 'auto' : 'none',
                 }}
               >
-                <h2 className="shadow-hero-display font-display text-5xl tracking-tight text-oat md:text-7xl">
+                <h2 className="shadow-hero-display font-display text-5xl tracking-tight text-oat md:text-6xl">
                   {b.title}
                 </h2>
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -173,11 +173,11 @@ export default function Hero({ framesOk }) {
                   {b.label}
                 </span>
               )}
-              <h2 className="shadow-hero-display max-w-2xl font-display text-5xl leading-[1.05] tracking-tight text-oat md:text-7xl">
+              <h2 className="shadow-hero-display max-w-2xl font-display text-5xl leading-[1.05] tracking-tight text-oat md:text-6xl">
                 {b.title}
               </h2>
               {b.body && (
-                <p className="shadow-hero-text mt-5 max-w-md font-sans text-lg leading-relaxed text-latte">
+                <p className="shadow-hero-text mt-5 max-w-md font-sans text-lg leading-relaxed text-latte md:text-base">
                   {b.body}
                 </p>
               )}

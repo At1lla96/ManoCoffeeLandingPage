@@ -452,7 +452,7 @@ export default function LegalPage({ type }) {
         </header>
 
         <main>
-          <h1 className="mt-10 font-display text-4xl leading-tight tracking-wide text-forest md:text-5xl">
+          <h1 className="mt-10 font-display text-4xl leading-tight tracking-wide text-forest">
             {privacy ? 'Politica de confidențialitate' : 'Politica de cookie-uri'}
           </h1>
           <p className="mt-3 font-sans text-sm text-forest/80">

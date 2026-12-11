@@ -19,7 +19,7 @@ export default function Roastery() {
             <span className="text-xs font-semibold uppercase tracking-[0.35em] text-caramel-ink">
               Sourced with intent
             </span>
-            <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
+            <h2 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight">
               Green coffee, roasted weekly in small batches.
             </h2>
             <p className="mt-6 max-w-md font-sans leading-relaxed text-forest/65">
@@ -43,7 +43,7 @@ export default function Roastery() {
 
         <div className="mt-20 border-t border-forest/15 pt-12">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <h3 className="font-display text-3xl tracking-tight md:text-4xl">
+            <h3 className="font-display text-3xl tracking-tight">
               This week on the shelf
             </h3>
             <p className="font-sans text-sm text-forest/70">
