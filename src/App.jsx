@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import Sequence from './components/Sequence'
 import Menu from './components/Menu'
 import Story from './components/Story'
 import Roastery from './components/Roastery'
@@ -70,6 +71,7 @@ function App() {
       <Nav />
       <main>
         <Hero framesOk={framesOk} />
+        <Sequence />
         <Menu />
         <Story />
         <Roastery />

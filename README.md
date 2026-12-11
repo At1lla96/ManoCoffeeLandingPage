@@ -16,7 +16,12 @@ is enabled (see [Deployment](#deployment-github-pages)).
   smoothing on canvas. The first frame is preloaded from `<head>` and paints
   instantly as a poster; the remaining frames load and decode in the
   background (`fetch` + `createImageBitmap`) and stay resident, so scrubbing
-  is frame-exact in both directions.
+  is frame-exact in both directions. A slow zoom-through tied to scroll
+  progress plus pointer parallax gives the pour dimensional depth, and a HUD
+  shows the current frame (`001 / 201`) and overall progress. The **“A pour
+  in three dimensions”** section right below the hero shows three real frames
+  from the sequence (start / splash / serve) so the transition is visible
+  before visitors scrub it themselves.
 - **Device-matched frame sets** — desktop 1600w, phone portrait (center-cropped
   540×810, ~2× the effective on-screen resolution of a cover-cropped landscape
   frame) and phone landscape 720w, with the older WebP sets as fallback.
