@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mano Coffee — specialty coffee bar and roastery in Timișoara. Cold-brewed, precision-poured, roasted in-house."
+    />
+    <!-- GitHub Pages cannot send response headers, so the CSP lives here as
+         a meta tag (frame-ancestors/HSTS are simply unavailable there).
+         script-src 'self' still blocks injected inline/third-party scripts;
+         Clarity hosts are allowed because analytics.js loads them only
+         after explicit opt-in. Keep in sync with src/analytics.js. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https://*.clarity.ms; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms; connect-src 'self' https://*.clarity.ms; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <!-- Force entry at the top of the page (see public/scroll-top.js). Must
+         stay a classic blocking script in <head>, before first paint. -->
+    <script src="/scroll-top.js"></script>
+    <!-- First hero frame, fetched before any JS runs so the first paint is
+         the poster frame itself, not a blank hero or a preloader. The media
+         queries mirror FRAME_PROFILE in src/constants.js; a miss here only
+         costs the normal fetch path in src/frames.js. -->
+    <link
+      rel="preload"
+      as="image"
+      media="(max-width: 820px) and (orientation: portrait)"
+      href="/frames-mobile/frame_0001.avif"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      media="(max-width: 820px) and (orientation: landscape)"
+      href="/frames-mobile-land/frame_0001.avif"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      media="(min-width: 821px) and (pointer: fine)"
+      href="/frames-avif/frame_0001.avif"
+      fetchpriority="high"
+    />
+    <title>mano coffee</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

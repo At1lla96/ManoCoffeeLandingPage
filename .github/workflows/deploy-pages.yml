@@ -1,0 +1,52 @@
+# Deploy the static build to GitHub Pages on every push to main.
+# Project pages are served from a subpath, which is why vite.config.js uses
+# base './' and every internal URL in src/ is relative.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Optional: set VITE_CLARITY_ID in Settings → Secrets and variables →
+      # Actions → Variables to enable the consent-gated Clarity tag in prod.
+      # Without it the build ships with no tracker and no consent banner.
+      - run: npm run build
+        env:
+          VITE_CLARITY_ID: ${{ vars.VITE_CLARITY_ID }}
+      # GitHub Pages serves 404.html for unknown paths; copying index.html
+      # there makes direct visits to /privacy and /cookies render the app
+      # (with a 404 status) instead of the stock Pages error page.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
