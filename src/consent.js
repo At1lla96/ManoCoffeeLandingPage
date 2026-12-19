@@ -4,7 +4,9 @@ import { useSyncExternalStore } from 'react'
 // Nothing else decides it: the banner writes it, the footer can reopen it, and
 // App only reacts to `analytics`.
 const KEY = 'mano-consent'
-const VERSION = 1
+// Version 2 (Legea nr. 219/2026): stores the choice together with the moment
+// it was expressed (ISO timestamp) and the banner version as evidence.
+const VERSION = 2
 
 const listeners = new Set()
 

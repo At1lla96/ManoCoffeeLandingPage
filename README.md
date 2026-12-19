@@ -7,8 +7,8 @@ scroll-scrubbed hero built from 201 frames, Menu, Story, Roastery and Visit
 sections. Deployed as a fully static site on **GitHub Pages** — no backend,
 no accounts, no payments.
 
-**Live address:** `https://<your-username>.github.io/<repository>/` once Pages
-is enabled (see [Deployment](#deployment-github-pages)).
+**Live address:** `https://at1lla96.github.io/ManoCoffeeLandingPage/` (see
+[Deployment](#deployment-github-pages)).
 
 ## See the pour in 3D
 
@@ -33,6 +33,12 @@ backwards:
 |:--:|
 | ![Mobile hero](docs/screenshots/mobile.jpg) |
 
+## Legal pages and footer
+
+| `Termeni și condiții` (`/terms`) | Footer with the official ANPC SAL pictogram |
+|:--:|:--:|
+| ![Termeni și condiții](docs/screenshots/terms.jpg) | ![Footer with ANPC SAL](docs/screenshots/footer.jpg) |
+
 ## Features
 
 - **Scroll-scrubbed hero** — 201 AVIF frames scrubbed by scroll with lerp
@@ -49,17 +55,21 @@ backwards:
   loads only after an explicit opt-in. No tag, cookie or third-party request
   exists before that; refusal is one click, withdrawal is equally easy, and
   Global Privacy Control / Do Not Track are honoured as a standing "no".
-- **Legal pages** in Romanian at `/privacy` and `/cookies`, linked from the
-  footer and the consent banner, plus Romanian consumer-protection links
-  (ANPC SAL/SOL) and full trading identity in the footer.
+- **Legal pages** in Romanian at `/terms`, `/privacy` and `/cookies`, linked
+  from the footer, each other and the consent banner. The footer shows full
+  trading identity, a link to ANPC, and the official **ANPC SAL pictogram**
+  (250×50 box, linked to `https://reclamatiisal.anpc.ro/`), as required by
+  Ordinul ANPC nr. 449/2022 as amended by Ordinul ANPC nr. 270/2026. The old
+  SOL link was removed — the EU ODR platform closed on 20 July 2025 under
+  Regulation (EU) 2024/3228.
 - **Self-hosted fonts** (Cormorant Garamond + Plus Jakarta Sans) — no request
   to Google Fonts or any other third party.
 
 ## Tech stack
 
 React 19 · Vite 8 · Tailwind CSS v4 · plain JavaScript (JSX). No router
-(the two legal pages branch on the path), no animation library — rAF, canvas
-and CSS transitions cover the motion. `sharp` is a dev-only dependency used
+(the three legal pages branch on the path), no animation library — rAF,
+canvas and CSS transitions cover the motion. `sharp` is a dev-only dependency used
 by the frame-conversion script.
 
 ## Run locally
@@ -89,17 +99,24 @@ No secrets live in this repository. Configuration is injected at build time:
 
 ## Analytics, consent and privacy
 
-- The choice is stored locally (`localStorage`, key `mano-consent`, versioned
-  with a timestamp); nothing is set or sent before consent.
-- The banner offers accept and decline with equal weight. The footer's
-  **Cookie settings** button reopens the choice at any time.
+- The choice is stored locally (`localStorage`, key `mano-consent`, version
+  2 — choice, banner version and ISO timestamp, as evidence under Legea nr.
+  219/2026); nothing is set or sent before consent.
+- The banner offers **Allow analytics** and **Decline analytics** at the same
+  level and size, no pre-ticked options. The footer's
+  **Cookie settings** button withdraws/resets the choice at any time, as
+  simply as it was given (Legea nr. 219/2026, in force 22 Nov 2026; deadline
+  22 Mar 2027).
 - After opt-in the site sends Clarity's EEA consent signal
   (`clarity('consent', true)`; `false` on withdrawal).
 - Footer address block is masked in replays (`data-clarity-mask`).
 - `/cookies` lists every cookie/storage item (`_clck`, `_clsk`, Microsoft
   third-party cookies, `mano-consent`) with purpose and lifetime;
-  `/privacy` documents purposes, legal bases, processors (Microsoft,
-  the hosting provider), international transfers, retention and GDPR rights.
+  `/privacy` documents purposes, legal bases, processors (Microsoft and
+  GitHub, Inc. for GitHub Pages hosting), international transfers, retention
+  and GDPR rights; `/terms` covers operator identity, informational nature of
+  the menu and prices, acceptable use, liability limits, copyright, consumer
+  protection/SAL, Romanian law and the closure of the SOL/ODR platform.
 
 ## Frames
 
@@ -125,9 +142,14 @@ directory name instead of overwriting files.
 `src/constants.js` holds the trading identity (`COMPANY`: legal name, CUI,
 trade-register number, registered office, email, phone) and `SOCIALS`. They
 are **intentional placeholders** and must be replaced with the real registered
-data before public launch — the legal pages render the same values, show a
-"provisional data" notice while the CUI is a placeholder, and mark
-not-yet-known fields (hosting provider) as `[de completat: …]`.
+data before public launch — the legal pages render the same values and show a
+"provisional data" notice while the CUI and trade-register number are
+placeholders. Hosting is documented in `/privacy` as GitHub, Inc. (GitHub
+Pages); update it if the site moves to another host. The legal texts cover
+Romanian requirements (GDPR, Legea nr. 506/2004 as amended by Legea nr.
+219/2026, OUG nr. 34/2014, Legea nr. 363/2007, Legea nr. 193/2000, OG nr.
+38/2015, ANPC SAL orders) but are not a substitute for legal review of the
+final company data.
 
 ## Deployment (GitHub Pages)
 
@@ -135,8 +157,8 @@ not-yet-known fields (hosting provider) as `[de completat: …]`.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 3. The workflow in `.github/workflows/deploy-pages.yml` runs `npm ci`,
    builds, copies `index.html` to `404.html` (so direct visits to
-   `/privacy` and `/cookies` render the app instead of the stock Pages 404 —
-   they answer with a 404 status), and deploys.
+   `/terms`, `/privacy` and `/cookies` render the app instead of the stock
+   Pages 404 — they answer with a 404 status), and deploys.
 4. Optional: set the `VITE_CLARITY_ID` repository variable (above) to enable
    analytics in production.
 
@@ -153,6 +175,7 @@ index.html                  entry, preloads, CSP meta, scroll-top script
 public/
   frames-*/                 AVIF + WebP frame sets (201 each)
   fonts/                    self-hosted woff2 (latin + latin-ext)
+  legal/sal-pictograma.png  official ANPC SAL pictogram (201×50, shown 250×50)
   scroll-top.js             force entry at the top of the page
 src/
   constants.js              beats, menu content, COMPANY, legal links, frame profiles
@@ -161,6 +184,7 @@ src/
   analytics.js              consent-gated Clarity loader
   components/               Hero, Nav, Menu, Story, Roastery, Footer,
                             ConsentBanner, LegalPage
+docs/screenshots/           README captures taken with /browse
 scripts/
   convert-frames.mjs        PNG sequence → AVIF frame sets (sharp)
   fetch-fonts.mjs           font download helper

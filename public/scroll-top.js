@@ -7,7 +7,9 @@
 try {
   var cleanPath = location.pathname.replace(/\/+$/, '')
   var isLegal =
-    cleanPath.endsWith('/privacy') || cleanPath.endsWith('/cookies')
+    cleanPath.endsWith('/privacy') ||
+    cleanPath.endsWith('/cookies') ||
+    cleanPath.endsWith('/terms')
   if (!isLegal && !location.hash) {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     window.scrollTo(0, 0)

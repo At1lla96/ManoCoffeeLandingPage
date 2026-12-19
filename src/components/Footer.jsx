@@ -118,6 +118,26 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            <a
+              href="https://reclamatiisal.anpc.ro/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="ANPC — Soluționarea Alternativă a Litigiilor (SAL)"
+              className="mt-4 inline-flex h-[50px] w-[250px] max-w-full items-center justify-center overflow-hidden rounded-md bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel-lite"
+            >
+              <img
+                src="legal/sal-pictograma.png"
+                alt=""
+                width="250"
+                height="50"
+                loading="lazy"
+                className="h-[50px] w-[250px] object-contain"
+              />
+            </a>
+            <p className="mt-2 font-sans text-[11px] leading-relaxed text-latte/75">
+              Soluționarea alternativă a litigiilor (SAL) prin ANPC —
+              reclamatiisal.anpc.ro
+            </p>
             <div className="mt-3 font-sans text-xs leading-relaxed text-latte/70">
               <p>
                 {analyticsConfigured()

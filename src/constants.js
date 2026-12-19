@@ -183,10 +183,10 @@ export const COMPANY = {
 }
 
 export const LEGAL_LINKS = [
+  { label: 'Termeni și condiții', href: 'terms', internal: true },
   { label: 'Confidențialitate', href: 'privacy', internal: true },
   { label: 'Cookie-uri', href: 'cookies', internal: true },
-  { label: 'ANPC · SAL', href: 'https://anpc.ro/ce-este-sal/' },
-  { label: 'ANPC · SOL', href: 'https://anpc.ro/ce-este-sol/' },
+  { label: 'ANPC', href: 'https://anpc.ro/' },
 ]
 
 // Microsoft Clarity project id (free: heatmaps, click maps, anonymous session

@@ -15,11 +15,11 @@ function App() {
   const [framesOk, setFramesOk] = useState(true)
   const consent = useConsent()
 
-  // /privacy and /cookies are static legal pages (no router dependency):
-  // on those paths the frame sequence is never preloaded and the one-pager
-  // is replaced by the legal text. GitHub Pages has no rewrites; the deploy
-  // workflow copies index.html to 404.html so direct visits to these paths
-  // still serve the app (with a 404 status). endsWith() instead of
+  // /privacy, /cookies and /terms are static legal pages (no router
+  // dependency): on those paths the frame sequence is never preloaded and the
+  // one-pager is replaced by the legal text. GitHub Pages has no rewrites; the
+  // deploy workflow copies index.html to 404.html so direct visits to these
+  // paths still serve the app (with a 404 status). endsWith() instead of
   // startsWith() because project pages live under a subpath (/repo/privacy).
   const rawPath = typeof window !== 'undefined' ? window.location.pathname : ''
   const path = rawPath.replace(/\/+$/, '')
@@ -27,7 +27,9 @@ function App() {
     ? 'privacy'
     : path.endsWith('/cookies')
       ? 'cookies'
-      : null
+      : path.endsWith('/terms')
+        ? 'terms'
+        : null
 
   // No loading screen: the hero paints its preloaded first frame immediately
   // (see Hero) while preloadFrames streams the sequence in the background.

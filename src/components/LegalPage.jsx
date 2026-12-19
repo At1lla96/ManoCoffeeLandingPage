@@ -2,13 +2,12 @@ import { useEffect } from 'react'
 import { COMPANY } from '../constants'
 import { clearConsent } from '../consent'
 
-// Static legal pages (/privacy, /cookies), rendered instead of the one-pager
-// when the URL matches — see App.jsx. The operator identity comes from
-// COMPANY so the legal text and the footer can never drift apart. Fields that
-// still depend on data the client has not supplied are marked with <TBD> and
-// must be replaced before public launch; the provisional-data notice below
-// disappears by itself once the real CUI is in COMPANY.
-const UPDATED = '11 decembrie 2026'
+// Static legal pages (/terms, /privacy, /cookies), rendered instead of the
+// one-pager when the URL matches — see App.jsx. The operator identity comes
+// from COMPANY so the legal text and the footer can never drift apart.
+// The provisional-data notice below disappears by itself once the real CUI
+// and trade-register number are in COMPANY.
+const UPDATED = '19 decembrie 2026'
 const YEAR = new Date().getFullYear()
 const PROVISIONAL = /0{4,}/.test(COMPANY.cui) || /0{4,}/.test(COMPANY.regCom)
 
@@ -28,11 +27,6 @@ function UL({ children }) {
       {children}
     </ul>
   )
-}
-
-// Placeholder for client-supplied data that is not available yet.
-function TBD({ children }) {
-  return <mark className="rounded-sm bg-latte px-1.5 py-0.5 text-forest">{children}</mark>
 }
 
 function Ext({ href, children }) {
@@ -131,7 +125,8 @@ function PrivacyBody() {
         pseudonim stocat într-un cookie. Scopul este exclusiv statistic și de
         îmbunătățire a experienței: hărți de căldură (heatmaps) și redări
         anonime ale sesiunilor. Temeiul legal: consimțământul (art. 6 alin.
-        (1) lit. a) GDPR, coroborat cu art. 4^1 din Legea nr. 506/2004). Fără
+        (1) lit. a) GDPR, coroborat cu art. 4 alin. (5) din Legea nr. 506/2004,
+        astfel cum a fost modificată prin Legea nr. 219/2026). Fără
         consimțământ, niciun script, cookie sau beacon de la terți nu este
         încărcat — am verificat acest lucru pe build-ul de producție. Nu
         vindem date și nu facem publicitate comportamentală.
@@ -159,9 +154,10 @@ function PrivacyBody() {
           colectate conform punctului 2 lit. b), după consimțământ.
         </li>
         <li>
-          <strong>Furnizorul de hosting</strong> —{' '}
-          <TBD>[de completat: numele furnizorului]</TBD> prelucrează datele
-          tehnice de la punctul 2 lit. a) pentru găzduirea site-ului.
+          <strong>GitHub, Inc.</strong> (SUA) — prin serviciul gratuit GitHub
+          Pages asigură găzduirea site-ului și prelucrează datele tehnice de
+          la punctul 2 lit. a) pentru livrarea paginilor și securitatea
+          infrastructurii.
         </li>
         <li>
           Autorități publice, numai dacă o obligație legală ne impune
@@ -179,7 +175,13 @@ function PrivacyBody() {
         Ireland Operations Limited, transferul către Microsoft Corporation
         (SUA) realizându-se în baza clauzelor contractuale standard (SCC) și
         a cadrului UE–SUA privind transferul de date (Data Privacy Framework).
-        Detalii: <Ext href="https://privacy.microsoft.com/privacystatement">Declarația de confidențialitate Microsoft</Ext>.
+        Datele tehnice colectate de GitHub Pages sunt prelucrate de GitHub,
+        Inc. (SUA), care aplică clauzele contractuale standard și este
+        certificată conform cadrului UE–SUA privind transferul de date (Data
+        Privacy Framework). Detalii:{' '}
+        <Ext href="https://privacy.microsoft.com/privacystatement">Declarația de confidențialitate Microsoft</Ext>{' '}
+        și{' '}
+        <Ext href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declarația de confidențialitate GitHub</Ext>.
       </P>
 
       <H2>5. Durata stocării</H2>
@@ -192,8 +194,10 @@ function PrivacyBody() {
           documentației Microsoft).
         </li>
         <li>
-          Datele tehnice de la furnizorul de hosting:{' '}
-          <TBD>[de completat: perioada de retenție a furnizorului]</TBD>.
+          Datele tehnice de la GitHub Pages (inclusiv adresa IP): GitHub
+          înregistrează adresa IP a fiecărei vizite pentru scopuri de
+          securitate și le stochează conform politicii sale de confidențialitate
+          și reținerii aplicabile serviciilor GitHub.
         </li>
         <li>
           Corespondența cu dumneavoastră: atât cât este necesar pentru
@@ -235,16 +239,19 @@ function PrivacyBody() {
 
       <H2>7. Securitate</H2>
       <P>
-        Site-ul este livrat prin HTTPS, cu antete de securitate (HSTS, CSP)
-        care limitează sursele de scripturi și conținut la acest domeniu și
-        la serviciul de analitică menționat. Pagina nu colectează parole,
-        date de card sau alte date sensibile și nu conține formulare.
+        Site-ul este livrat prin HTTPS (certificat și conexiune securizată
+        asigurate de GitHub Pages). O politică de securitate a conținutului
+        (CSP), inclusă ca meta-tag în pagină, limitează sursele de scripturi
+        și conținut la acest domeniu și la serviciul de analitică menționat,
+        încărcat doar după consimțământ. GitHub Pages nu permite antete HTTP
+        personalizate precum HSTS sau frame-ancestors. Pagina nu colectează
+        parole, date de card sau alte date sensibile și nu conține formulare.
       </P>
 
       <H2>8. Linkuri externe</H2>
       <P>
         Site-ul conține linkuri către servicii externe (Google Maps, rețele
-        sociale, ANPC). Acestea se deschid în pagini separate și sunt
+        sociale, ANPC, ANSPDCP). Acestea se deschid în pagini separate și sunt
         guvernate de politicile proprii ale operatorilor respectivi; acest
         site nu încorporează conținut de la terți (hărți, fonturi sau scripturi
         încărcate de la alte domenii), cu excepția Clarity, după consimțământ.
@@ -293,8 +300,10 @@ function CookiesBody() {
               </td>
               <td className="px-4 py-3">
                 Își amintește alegerea dumneavoastră din bannerul de
-                consimțământ (acceptat/refuzat). Strict necesar: fără ea,
-                bannerul ar apărea la fiecare vizită.
+                consimțământ (acceptat/refuzat) și păstrează dovada acesteia:
+                versiunea bannerului și momentul exprimării alegerii (data și
+                ora). Strict necesar: fără ea, bannerul ar apărea la fiecare
+                vizită.
               </td>
               <td className="px-4 py-3">localStorage (nu este cookie)</td>
               <td className="px-4 py-3">
@@ -349,17 +358,27 @@ function CookiesBody() {
       <P>
         Stocarea <code>mano-consent</code> este strict necesară pentru
         respectarea alegerii dumneavoastră și este scutită de consimțământ
-        (art. 4^1 alin. (2) din Legea nr. 506/2004). Toate cookie-urile
-        Clarity sunt setate numai după consimțământul dumneavoastră expres
-        (art. 6 alin. (1) lit. a) GDPR) și numai pentru analitică — fără
-        publicitate și fără vânzare de date.
+        (art. 4 alin. (6) din Legea nr. 506/2004). Toate cookie-urile Clarity
+        sunt setate numai după consimțământul dumneavoastră expres (art. 6
+        alin. (1) lit. a) GDPR și art. 4 alin. (5) din Legea nr. 506/2004,
+        astfel cum a fost modificată prin Legea nr. 219/2026) și numai pentru
+        analitică — fără publicitate și fără vânzare de date.
+      </P>
+      <P>
+        Bannerul respectă cerințele Legii nr. 219/2026: opțiunea de refuz
+        („Decline analytics”) este afișată la același nivel cu acceptarea, are
+        aceeași dimensiune și vizibilitate, nu există opțiuni preselectate, iar
+        consimțământul poate fi retras oricând la fel de simplu. Dovada
+        consimțământului (alegerea, versiunea și momentul exprimării) este
+        păstrată local, în browserul dumneavoastră.
       </P>
 
       <H2>Cum vă retrageți consimțământul</H2>
       <P>
-        La fel de simplu cum l-ați acordat: butonul „Cookie settings” din
-        subsolul paginii șterge alegerea stocată local și vă întreabă din nou
-        la următoarea vizită pe pagina principală. Scriptul Clarity nu mai
+        La fel de simplu cum l-ați acordat (art. 4 alin. (5^5) din Legea nr.
+        506/2004, introdus prin Legea nr. 219/2026): butonul „Cookie settings”
+        din subsolul paginii șterge alegerea stocată local și vă întreabă din
+        nou la următoarea vizită pe pagina principală. Scriptul Clarity nu mai
         este încărcat de la retragere și primește semnalul{' '}
         <code>consent = false</code>. Pe această pagină îl puteți reseta
         imediat:
@@ -400,20 +419,250 @@ function CookiesBody() {
   )
 }
 
+function TermsBody() {
+  return (
+    <>
+      <P>
+        Acești Termeni și condiții („Termenii”) reglementează accesul și
+        utilizarea site-ului Mano Coffee, administrat de {COMPANY.name}
+        („noi”, „operatorul”). Site-ul este o pagină de prezentare a cafenelei
+        și prăjitoriei noastre din Timișoara: nu permite plasarea de comenzi,
+        plăți online sau crearea de conturi. Prin accesarea și navigarea pe
+        acest site acceptați în mod implicit Termenii descriși mai jos. Dacă nu
+        sunteți de acord cu aceștia, vă rugăm să încetați utilizarea site-ului.
+      </P>
+
+      <H2>1. Operatorul site-ului</H2>
+      <P>
+        Administratorul și operatorul acestui site este:
+      </P>
+      <OperatorBlock />
+
+      <H2>2. Obiectul site-ului</H2>
+      <P>
+        Site-ul oferă informații despre cafeneaua și prăjitoria Mano Coffee:
+        meniul și prețurile orientative, povestea noastră, informații despre
+        prăjitorie, programul de funcționare, adresa și legături către
+        servicii externe (hartă, rețele sociale). Site-ul nu este un magazin
+        online și nu constituie o ofertă de vânzare la distanță.
+      </P>
+      <P>
+        Prețurile afișate sunt exprimate în lei și includ TVA, au caracter
+        informativ și se pot modifica fără notificare prealabilă. Meniul,
+        sortimentele și disponibilitatea produselor se pot schimba de la o zi
+        la alta; prețurile și disponibilitatea aplicabile sunt cele comunicate
+        la bar în momentul achiziției. Informațiile privind alergenii din
+        produsele și băuturile noastre sunt disponibile la cerere, la bar.
+      </P>
+
+      <H2>3. Confidențialitate și cookie-uri</H2>
+      <P>
+        Prelucrarea datelor personale este descrisă în{' '}
+        <a href="privacy" className="text-caramel-ink underline decoration-caramel-ink/40 underline-offset-2 hover:decoration-caramel-ink">Politica de confidențialitate</a>, iar tehnologiile de stocare folosite de site sunt listate în{' '}
+        <a href="cookies" className="text-caramel-ink underline decoration-caramel-ink/40 underline-offset-2 hover:decoration-caramel-ink">Politica de cookie-uri</a>.
+        Utilizarea site-ului presupune că ați luat cunoștință de aceste politici.
+        Instrumentele de analitică (Microsoft Clarity) sunt încărcate exclusiv
+        după consimțământul dumneavoastră expres, exprimat prin bannerul
+        afișat la prima vizită; refuzul are aceeași vizibilitate ca acceptarea,
+        iar alegerea poate fi retrasă oricând din subsolul paginii („Cookie
+        settings”).
+      </P>
+
+      <H2>4. Reguli generale și modificarea Termenilor</H2>
+      <P>
+        Administratorul depune toate eforturile rezonabile pentru atingerea
+        scopului site-ului și pentru funcționarea acestuia în bune condiții,
+        din punct de vedere tehnic și de altă natură. Putem modifica, edita,
+        șterge, suspenda sau întrerupe temporar ori permanent site-ul și/sau
+        informațiile, materialele și serviciile disponibile prin acesta.
+      </P>
+      <P>
+        Termenii pot fi modificați în orice moment, fără notificare prealabilă.
+        Versiunea în vigoare este întotdeauna publicată pe această pagină, cu
+        data ultimei actualizări, astfel încât utilizatorii să o poată consulta
+        oricând. Continuarea utilizării site-ului după publicarea unei versiuni
+        noi reprezintă acceptarea Termenilor actualizați.
+      </P>
+
+      <H2>5. Obligațiile utilizatorilor</H2>
+      <P>Prin utilizarea site-ului vă angajați:</P>
+      <UL>
+        <li>
+          să nu publicați, transmiteți sau distribuiți informații care pot fi
+          dăunătoare, obscene, defăimătoare, ilegale sau care încalcă drepturile
+          altor persoane;
+        </li>
+        <li>
+          să nu utilizați acest site într-un mod care poate duce la încălcarea
+          drepturilor altor site-uri, operatori sau persoane;
+        </li>
+        <li>
+          să nu obțineți sau să încercați să obțineți acces neautorizat la
+          site, la serverele ori rețelele care îl susțin, indiferent de metodă;
+        </li>
+        <li>
+          să nu utilizați site-ul în scop publicitar sau pentru orice cerere ori
+          ofertă cu caracter comercial fără acordul nostru scris.
+        </li>
+      </UL>
+      <P>
+        Utilizatorul este singura persoană responsabilă de eventualele distrugeri
+        cauzate sistemelor de calcul sau rețelelor de pe care accesează site-ul
+        ori de orice alte pierderi de date care ar putea rezulta din descărcarea
+        de informații și servicii din conținutul site-ului. Ne rezervăm dreptul
+        de a suspenda sau anula accesul și utilizarea site-ului dacă acești
+        Termeni sunt încălcați.
+      </P>
+
+      <H2>6. Disponibilitate și limitarea răspunderii</H2>
+      <P>
+        Site-ul nu va fi întotdeauna disponibil și poate conține erori. Acesta
+        este furnizat pe principiul „așa cum este” și „așa cum este
+        disponibil”, iar în măsura permisă de lege, fără garanții, condiții sau
+        asigurări de orice fel. Nu avem obligația de a actualiza informațiile
+        de pe site, cu excepția cazului în care legislația în vigoare prevede
+        altfel.
+      </P>
+      <P>
+        În limitele permise de lege, nu răspundem pentru niciun fel de pagube
+        directe, indirecte, accidentale sau speciale, inclusiv, dar fără a ne
+        limita la, pierderi de profit, bunăvoință, posibilitate de folosire,
+        date ori alte pierderi intangibile rezultând din:
+      </P>
+      <UL>
+        <li>utilizarea sau imposibilitatea utilizării informațiilor de pe site;</li>
+        <li>
+          accesul neautorizat la sau deteriorarea transmisiilor ori datelor
+          utilizatorului;
+        </li>
+        <li>
+          declarațiile sau acțiunile oricărei terțe părți referitoare la
+          serviciile site-ului;
+        </li>
+        <li>orice altă problemă legată de serviciile site-ului.</li>
+      </UL>
+      <P>
+        Dacă considerați că orice material pus la dispoziție pe site, postat de
+        terți sau de utilizatori, încalcă drepturile de autor sau orice alte
+        drepturi, vă rugăm să ne semnalați situația la adresa de e-mail{' '}
+        <a
+          href={`mailto:${COMPANY.email}`}
+          className="text-caramel-ink underline decoration-caramel-ink/40 underline-offset-2 hover:decoration-caramel-ink"
+        >
+          {COMPANY.email}
+        </a>
+        . Nicio clauză din acești Termeni nu limitează răspunderile care nu pot
+        fi limitate prin lege și nici drepturile imperative ale consumatorilor.
+      </P>
+
+      <H2>7. Conținut și proprietate intelectuală</H2>
+      <P>
+        Conținutul site-ului — texte, imagini, secvențele vizuale, grafica,
+        fonturile, aspectul și codul — aparține operatorului sau licențiatorilor
+        săi și este protejat prin drepturi de autor și alte drepturi de
+        proprietate intelectuală.
+      </P>
+      <P>
+        Puteți prelua, citi sau imprima informații de pe acest site cu condiția
+        să reproduceți fiecare adnotare privind drepturile de autor sau alte
+        adnotări privind drepturile de proprietate conținute în informațiile
+        respective. Nu aveți dreptul de a distribui, modifica, transmite,
+        refolosi, republica sau folosi conținutul site-ului în scopuri publice
+        ori comerciale — inclusiv textul, imaginile, sunetul sau video — fără
+        permisiunea noastră scrisă. Orice conținut de pe site are drepturi de
+        autor rezervate, fără a fi necesară o notificare specială în acest sens.
+      </P>
+
+      <H2>8. Linkuri externe</H2>
+      <P>
+        Site-ul include legături către servicii externe (Google Maps, rețele
+        sociale, ANPC, ANSPDCP). Acestea se deschid în pagini separate și sunt
+        guvernate de termenii și politicile proprii ale operatorilor respectivi.
+        Nu controlăm și nu răspundem pentru conținutul, disponibilitatea sau
+        practicile acestor terți.
+      </P>
+
+      <H2>9. Protecția consumatorilor și soluționarea litigiilor</H2>
+      <P>
+        Încercăm să soluționăm orice nemulțumire pe cale amiabilă, direct cu
+        dumneavoastră. În conformitate cu Ordonanța Guvernului nr. 38/2015
+        privind soluționarea alternativă a litigiilor dintre consumatori și
+        comercianți și cu Ordinul ANPC nr. 449/2022, astfel cum a fost
+        modificat prin Ordinul ANPC nr. 270/2026, consumatorii pot apela la
+        procedura de soluționare alternativă a litigiilor (SAL) prin platforma
+        electronică a ANPC, disponibilă la{' '}
+        <Ext href="https://reclamatiisal.anpc.ro/">reclamatiisal.anpc.ro</Ext>.
+        Procedura este gratuită pentru consumator și se desfășoară în termen de
+        cel mult 90 de zile de la primirea dosarului complet. Informații
+        suplimentare despre ANPC și drepturile consumatorilor găsiți la{' '}
+        <Ext href="https://anpc.ro/">www.anpc.ro</Ext>.
+      </P>
+      <P>
+        Platforma europeană de soluționare online a litigiilor (SOL/ODR) a fost
+        desființată la 20 iulie 2025 prin Regulamentul (UE) 2024/3228; în
+        prezent nu mai există o platformă ODR la nivelul Uniunii Europene.
+        Consumatorii pot depune reclamații la ANPC și se pot adresa direct
+        instanțelor competente.
+      </P>
+      <P>
+        Site-ul nu permite încheierea de contracte la distanță. Dreptul de
+        retragere de 14 zile prevăzut de Ordonanța de urgență a Guvernului nr.
+        34/2014 pentru contractele la distanță nu se aplică utilizării acestui
+        site; achizițiile din cafenea se fac direct la bar.
+      </P>
+
+      <H2>10. Legislația aplicabilă</H2>
+      <P>
+        Drepturile și obligațiile părților, impuse de acești Termeni, precum
+        și toate efectele juridice care decurg din aceștia sunt interpretate și
+        guvernate de legea română în vigoare. Dispozițiile legale privind
+        protecția consumatorilor, inclusiv Legea nr. 363/2007, Ordonanța de
+        urgență a Guvernului nr. 34/2014 și Legea nr. 193/2000, rămân aplicabile
+        în măsura în care sunt incidente. Eventualele litigii se soluționează de
+        instanțele competente din România, fără a restrânge dreptul
+        consumatorului de a se adresa instanței competente potrivit legii.
+      </P>
+
+      <H2>11. Modificări</H2>
+      <P>
+        Orice modificare a acestor Termeni va fi publicată pe această pagină,
+        împreună cu data ultimei actualizări. Ultima actualizare: {UPDATED}.
+      </P>
+    </>
+  )
+}
+
 export default function LegalPage({ type }) {
   const privacy = type === 'privacy'
+  const terms = type === 'terms'
+  const title = terms
+    ? 'Termeni și condiții — mano coffee'
+    : privacy
+      ? 'Politica de confidențialitate — mano coffee'
+      : 'Politica de cookie-uri — mano coffee'
+  const heading = terms
+    ? 'Termeni și condiții'
+    : privacy
+      ? 'Politica de confidențialitate'
+      : 'Politica de cookie-uri'
 
   useEffect(() => {
     const prevTitle = document.title
     const prevLang = document.documentElement.lang
-    document.title = privacy ? 'Politica de confidențialitate — mano coffee' : 'Politica de cookie-uri — mano coffee'
+    document.title = title
     document.documentElement.lang = 'ro'
     window.scrollTo(0, 0)
     return () => {
       document.title = prevTitle
       document.documentElement.lang = prevLang
     }
-  }, [privacy])
+  }, [title])
+
+  const docs = [
+    { key: 'terms', href: 'terms', label: 'Termeni' },
+    { key: 'privacy', href: 'privacy', label: 'Confidențialitate' },
+    { key: 'cookies', href: 'cookies', label: 'Cookie-uri' },
+  ]
 
   return (
     <div className="min-h-screen bg-oat px-6 py-10 text-forest md:px-16 md:py-16">
@@ -425,41 +674,33 @@ export default function LegalPage({ type }) {
           >
             ← Înapoi la site
           </a>
-          <nav aria-label="Documente legale" className="flex gap-5 font-sans text-sm">
-            <a
-              href="privacy"
-              aria-current={privacy ? 'page' : undefined}
-              className={
-                privacy
-                  ? 'font-semibold text-forest'
-                  : 'text-caramel-ink underline decoration-caramel-ink/40 underline-offset-4 hover:decoration-caramel-ink'
-              }
-            >
-              Confidențialitate
-            </a>
-            <a
-              href="cookies"
-              aria-current={!privacy ? 'page' : undefined}
-              className={
-                !privacy
-                  ? 'font-semibold text-forest'
-                  : 'text-caramel-ink underline decoration-caramel-ink/40 underline-offset-4 hover:decoration-caramel-ink'
-              }
-            >
-              Cookie-uri
-            </a>
+          <nav aria-label="Documente legale" className="flex flex-wrap gap-x-5 gap-y-2 font-sans text-sm">
+            {docs.map((doc) => (
+              <a
+                key={doc.key}
+                href={doc.href}
+                aria-current={type === doc.key ? 'page' : undefined}
+                className={
+                  type === doc.key
+                    ? 'font-semibold text-forest'
+                    : 'text-caramel-ink underline decoration-caramel-ink/40 underline-offset-4 hover:decoration-caramel-ink'
+                }
+              >
+                {doc.label}
+              </a>
+            ))}
           </nav>
         </header>
 
         <main>
           <h1 className="mt-10 font-display text-4xl leading-tight tracking-wide text-forest">
-            {privacy ? 'Politica de confidențialitate' : 'Politica de cookie-uri'}
+            {heading}
           </h1>
           <p className="mt-3 font-sans text-sm text-forest/80">
             Ultima actualizare: {UPDATED} · {COMPANY.name}
           </p>
           <ProvisionalNotice />
-          {privacy ? <PrivacyBody /> : <CookiesBody />}
+          {terms ? <TermsBody /> : privacy ? <PrivacyBody /> : <CookiesBody />}
         </main>
 
         <footer className="mt-16 flex flex-col gap-4 border-t border-forest/15 pt-6 font-sans text-xs leading-relaxed text-forest/80 md:flex-row md:items-center md:justify-between">

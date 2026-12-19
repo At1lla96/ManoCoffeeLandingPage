@@ -50,13 +50,14 @@ export default function ConsentBanner() {
         <button
           type="button"
           onClick={() => setConsent(false)}
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-latte/35 px-5 text-sm font-medium text-oat transition-colors hover:border-latte hover:bg-latte/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel-lite"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-latte/60 px-5 text-sm font-semibold text-oat transition-colors hover:border-latte hover:bg-latte/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel-lite"
         >
-          Keep it off
+          Decline analytics
         </button>
       </div>
       <p className="mt-3 font-sans text-xs leading-relaxed text-latte/60">
-        Change this any time via “Cookie settings” in the footer.
+        You can refuse or withdraw your choice at any time via „Cookie settings”
+        in the footer or your browser settings.
       </p>
     </aside>
   )
